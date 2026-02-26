@@ -44,9 +44,9 @@ class Observable : public IObservable{
         };
 
         void updateData(std::string newData){
-        data.push_back(newData);
-        notify();
-    }
+            data.push_back(newData);
+            notify();
+        }
 };
 
 class Observer : public IObserver{

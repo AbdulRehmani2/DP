@@ -35,7 +35,7 @@ class User: public Observer{
     }
 
     void update() {
-        std::cout << username << " received a new message: " << std::endl;
+        std::cout << username << " is receiving messages" << std::endl;
         Observer::update();
     }
 };
@@ -46,11 +46,15 @@ int main(){
     User* user1 = new User(room, "User1");
     User* user2 = new User(room, "User2");
     User* user3 = new User(room, "User3");
+
     user1->joinChatRoom(room);
     user2->joinChatRoom(room);
     user3->joinChatRoom(room);
 
-    room->updateData("Hello, this is ADB");
-
+    room->updateData("Hello, this is first message");
+    
+    user1->leaveChatRoom(room);
+    
+    room->updateData("Hello, this is the second message");
     return 0;
 }
